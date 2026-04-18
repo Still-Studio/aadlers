@@ -1,0 +1,157 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Manrope:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 30% 95%;
+    --foreground: 240 8% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 8% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 8% 12%;
+
+    --primary: 240 8% 12%;
+    --primary-foreground: 40 30% 95%;
+
+    --secondary: 40 20% 90%;
+    --secondary-foreground: 240 8% 12%;
+
+    --muted: 40 20% 88%;
+    --muted-foreground: 240 5% 45%;
+
+    --accent: 74 93% 57%;
+    --accent-foreground: 240 8% 12%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 40 30% 95%;
+
+    --border: 40 20% 85%;
+    --input: 40 20% 85%;
+    --ring: 74 93% 57%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 240 8% 7%;
+    --foreground: 40 20% 94%;
+
+    --card: 240 8% 11%;
+    --card-foreground: 40 20% 94%;
+
+    --popover: 240 8% 11%;
+    --popover-foreground: 40 20% 94%;
+
+    --primary: 40 20% 94%;
+    --primary-foreground: 240 8% 7%;
+
+    --secondary: 240 8% 15%;
+    --secondary-foreground: 40 20% 94%;
+
+    --muted: 240 8% 15%;
+    --muted-foreground: 240 5% 55%;
+
+    --accent: 74 93% 57%;
+    --accent-foreground: 240 8% 7%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 40 20% 94%;
+
+    --border: 240 8% 18%;
+    --input: 240 8% 18%;
+    --ring: 74 93% 57%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Manrope', sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-syne {
+    font-family: 'Syne', sans-serif;
+  }
+  .font-space {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+/* Marquee animation */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marquee 25s linear infinite;
+  display: flex;
+  width: max-content;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Shimmer button */
+@keyframes shimmer-move {
+  0% { transform: translateX(-100%) skewX(-20deg); }
+  100% { transform: translateX(300%) skewX(-20deg); }
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 30%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.4);
+  transform: translateX(-100%) skewX(-20deg);
+  transition: none;
+}
+
+.btn-shimmer:hover::after {
+  animation: shimmer-move 0.55s ease-out forwards;
+}
+
+/* Theme transition */
+body, header, section, footer, div, p, h1, h2, h3, span, a, button, input, textarea {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
