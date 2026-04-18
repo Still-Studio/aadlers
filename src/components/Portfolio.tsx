@@ -12,7 +12,7 @@ const projects = [
     desc: "An immersive brand experience for a regional restaurant chain, blending traditional Telugu culture with modern design to create a unique dining atmosphere.",
     gradient: "linear-gradient(135deg, #C8F135 0%, #4ade80 50%, #0ea5e9 100%)",
     year: "2026",
-    image: "/src/images/Kp1.jpeg",
+    image: "/images/Kp1.jpeg",
   },
   {
     id: 2,
@@ -21,7 +21,7 @@ const projects = [
     desc: "MasaMara's rebranding and digital campaign led to a 40% increase in foot traffic and a 25% boost in online reservations within the first quarter post-launch.",
     gradient: "linear-gradient(135deg, #a855f7 0%, #6366f1 50%, #C8F135 100%)",
     year: "2026",
-    image: "/src/images/vish2.jpeg",
+    image: "/images/vish2.jpeg",
   },
   {
     id: 3,
